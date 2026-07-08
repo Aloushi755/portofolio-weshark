@@ -57,7 +57,6 @@ export default async function ProjectPage({ params }) {
             "JSON": <SiJson />
         };
 
-        // Default case if no match is found - return the name as text
         return iconMap[tech] || tech;
     };
 
