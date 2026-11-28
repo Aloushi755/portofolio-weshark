@@ -1,4 +1,4 @@
-import projects from "@/app/data/projects.json";
+import { getProjectBySlug } from "@/app/lib/sanity/queries";
 import Button from "@/global/components/Button";
 import Image from "next/image";
 import React from "react";
@@ -11,7 +11,7 @@ import { Footer } from "@/global/components";
 
 export default async function ProjectPage({ params }) {
     const { slug } = await params;
-    const project = projects.find(p => p.href === `/projects/${slug}`);
+    const project = await getProjectBySlug(slug);
 
     const getTechIcon = (tech) => {
         const iconMap = {
