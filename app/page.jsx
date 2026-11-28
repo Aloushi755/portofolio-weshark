@@ -1,4 +1,3 @@
-"use client";
 import {
   Hero,
   NewProject,
@@ -10,10 +9,14 @@ import {
   Footer
 } from '@/global/components';
 
-export default function Page() {
+import { getSiteSettings } from '@/app/lib/sanity/queries';
+
+export default async function Page() {
+  const settings = await getSiteSettings();
+
   return (
     <div className='overflow-x-hidden'>
-      <Hero />
+      <Hero heroImage={settings?.heroImage} />
       <NewProject />
       <Principles />
       <SkillSlider />

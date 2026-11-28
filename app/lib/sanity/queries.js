@@ -1,5 +1,15 @@
 import { client } from '@/app/studio/lib/client'
 
+export async function getSiteSettings() {
+  return client.fetch(
+    `*[_type == "siteSettings"][0] {
+      "heroImage": heroImage.asset->url,
+    }`,
+    {},
+    { next: { revalidate: 60 } },
+  )
+}
+
 export async function getProjects() {
   return client.fetch(
     `*[_type == "project"] | order(coalesce(order, 999) asc, _createdAt asc) {

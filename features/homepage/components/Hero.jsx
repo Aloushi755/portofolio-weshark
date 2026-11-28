@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Typewriter } from 'react-simple-typewriter';
 import Button from '@/global/components/Button';
 
-export function Hero() {
+export function Hero({ heroImage }) {
     return (
         <section className='w-full bg-green_spotify'>
             <div className="flex flex-col-reverse lg:flex-row justify-bewteen items-center max-w-[84rem] py-16 sm:py-20 lg:py-28 mx-auto gap-6">
@@ -36,7 +36,7 @@ export function Hero() {
                 <div className='flex flex-col md:flex-row justify-center items-center mx-auto md:pl-0'>
                     <Image
                         className='rounded-full object-cover object-left-top border-4 border-green_light w-80 h-80 lg:w-[400px] lg:h-[400px]'
-                        src="/passion.jpg"
+                        src={heroImage || "/passion.jpg"}
                         alt="Hero Image"
                         width={500}
                         height={500}
