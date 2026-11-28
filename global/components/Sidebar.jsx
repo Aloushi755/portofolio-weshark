@@ -41,6 +41,9 @@ export function Sidebar() {
     }, [isProjectPage, isMobile]);
 
     const shouldApplyBlackFilter = isProjectPage && isMobile && isInProjectHero;
+    const isStudioPage = pathname.startsWith('/studio') || pathname.startsWith('/structure');
+
+    if (isStudioPage) return null;
 
     return (
         <aside className="flex w-7 md:w-14 h-screen fixed z-10 site-logo">
