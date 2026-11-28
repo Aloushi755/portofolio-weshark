@@ -13,9 +13,6 @@ export async function getProjects() {
       "href": "/projects/" + slug.current,
       externalUrl,
       githubUrl,
-      type,
-      client,
-      year,
       technologies
     }`,
     {},
@@ -36,9 +33,6 @@ export async function getProjectBySlug(slug) {
       "href": "/projects/" + slug.current,
       externalUrl,
       githubUrl,
-      type,
-      client,
-      year,
       technologies
     }`,
     { slug },

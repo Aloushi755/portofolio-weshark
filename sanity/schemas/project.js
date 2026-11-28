@@ -51,21 +51,6 @@ export default defineType({
       type: 'url',
     }),
     defineField({
-      name: 'type',
-      title: 'Project Type',
-      type: 'string',
-    }),
-    defineField({
-      name: 'client',
-      title: 'Client',
-      type: 'string',
-    }),
-    defineField({
-      name: 'year',
-      title: 'Year',
-      type: 'string',
-    }),
-    defineField({
       name: 'technologies',
       title: 'Technologies',
       type: 'array',
